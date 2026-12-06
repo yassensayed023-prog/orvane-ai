@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080910" id="themeColorMeta">
+  <meta name="description" content="Orvane AI — a personal AI workspace.">
+  <title>Orvane AI — Intelligence, in motion</title>
+  <link rel="stylesheet" href="workspace.css?v=7.3">
+  <link rel="stylesheet" href="shared.css?v=7.3">
+  <link rel="stylesheet" href="theme.css?v=7.3">
+  <noscript><style>.splash{display:none!important}.app-shell{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="grain"></div>
+
+  <section class="splash" id="splash" aria-label="Orvane AI introduction">
+    <div class="splash-orb"><span></span><span></span><span></span><i></i></div>
+    <div class="splash-brand">ORVANE<span>AI</span></div>
+    <p class="splash-tagline">THE FUTURE OF INTELLIGENCE</p>
+    <div class="splash-loader"><span></span></div>
+  </section>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="Orvane AI home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span class="brand-word">orvane<span>ai</span></span>
+      </a>
+      <button class="new-chat" id="newChat"><span class="plus">＋</span><span class="new-chat-label">New conversation</span><kbd>⌘ K</kbd></button>
+      <div class="side-label" id="workspaceLabel">WORKSPACE</div>
+      <button class="nav-item active" data-view="chat"><span class="nav-icon">◈</span><span class="nav-label">AI Chat</span></button>
+      <button class="nav-item" data-view="discover"><span class="nav-icon">✧</span><span class="nav-label">Discover</span></button>
+      
+      <div class="sidebar-spacer"></div>
+      <div class="model-card">
+        <span class="status-dot"></span>
+        <div><strong id="localIntelligenceLabel">Local intelligence</strong><small id="modelLabel">Checking model…</small></div>
+        <span class="model-pulse"></span>
+      </div>
+      <div class="profile">
+        <div class="avatar">O</div>
+        <div class="profile-text"><strong id="profileTitle">Orvane workspace</strong><small id="profileEdition">Personal edition</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span id="breadcrumbWorkspace">Workspace</span><b>/</b><strong id="topTitle">AI Chat</strong></div>
+        <div class="top-actions"><button class="workspace-lang-toggle" id="langBtn" type="button" aria-label="Switch language">عربي</button><a class="home-return" href="index.html" aria-label="العودة إلى الصفحة الرئيسية"><span class="home-return-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5.5 9v11h13V9M9.5 20v-6h5v6"/></svg></span><span class="home-return-label">الرئيسية</span><span aria-hidden="true">↗</span></a><span class="private-pill"><i></i><span class="private-label">Local session</span></span><button class="theme-toggle workspace-theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" title="Toggle appearance"><span class="theme-toggle-icon" aria-hidden="true">☼</span><span class="theme-toggle-label">Light mode</span></button></div>
+      </header>
+
+      <section class="view active-view" id="chatView">
+        <div class="welcome" id="welcome">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span class="welcome-kicker-text">YOUR AI, REIMAGINED</span><span class="eyebrow-line"></span></div>
+          <div class="hero-orb"><div class="orb-core"></div><div class="orb-ring ring-a"></div><div class="orb-ring ring-b"></div><div class="orb-ring ring-c"></div><span class="orb-star star-a">✦</span><span class="orb-star star-b">✧</span></div>
+          <h1 id="welcomeTitle">Ideas become <em>extraordinary.</em></h1>
+          <p class="welcome-copy" id="welcomeCopy">A little curiosity can take you a long way.<br>What shall we explore today?</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain a complex idea in simple words."><span class="suggestion-icon violet">✧</span><span><strong id="suggestExplainTitle">Explain anything</strong><small id="suggestExplainCopy">Make the complex feel simple</small></span><b>↗</b></button>
+            <button class="suggestion" data-prompt="Help me write a clean, modern website using HTML, CSS, and JavaScript."><span class="suggestion-icon blue">⌘</span><span><strong id="suggestBuildTitle">Build something</strong><small id="suggestBuildCopy">Code, create, and troubleshoot</small></span><b>↗</b></button>
+            <button class="suggestion" data-prompt="Help me brainstorm five original ideas for a project."><span class="suggestion-icon pink">✳</span><span><strong id="suggestIdeasTitle">Find inspiration</strong><small id="suggestIdeasCopy">Turn a spark into a plan</small></span><b>↗</b></button>
+          </div>
+        </div>
+
+        <div class="conversation hidden" id="conversation" aria-live="polite"></div>
+        <div class="composer-wrap">
+          <form class="composer" id="chatForm">
+            <textarea id="promptInput" rows="1" placeholder="Ask Orvane anything…" aria-label="Message Orvane AI"></textarea>
+            <div class="composer-bottom"><div class="composer-hint"><span class="sparkle">✧</span><span class="composer-hint-label">Thoughtful answers. Local processing.</span></div><div class="composer-actions"><span class="char-count" id="charCount">0 / 4000</span><button class="send-button" id="sendButton" type="submit" aria-label="Send message"><span>↑</span></button></div></div>
+          </form>
+          <p class="disclaimer" id="disclaimer">Orvane can make mistakes. Check important information.</p>
+        </div>
+      </section>
+
+      <section class="view secondary-view hidden" id="discoverView">
+        <div class="page-heading"><div class="eyebrow"><span class="eyebrow-line"></span><span class="discover-kicker">EXPLORE YOUR POTENTIAL</span></div><h2 id="discoverTitle">A world of <em>possibilities.</em></h2><p id="discoverCopy">Choose a starting point. Your next idea is closer than you think.</p></div>
+        <div class="feature-grid">
+          <button class="feature-card" data-prompt="Teach me a new concept in a step-by-step lesson, starting with the basics."><span class="feature-symbol">✧</span><small>LEARN</small><h3 id="featureLearnTitle">Learn something new</h3><p id="featureLearnCopy">Break big ideas into small, clear steps.</p><span class="feature-arrow">↗</span></button>
+          <button class="feature-card" data-prompt="Help me brainstorm a creative project. Ask me a few questions first."><span class="feature-symbol blue-symbol">◈</span><small>CREATE</small><h3 id="featureCreateTitle">Bring ideas to life</h3><p id="featureCreateCopy">Brainstorm, shape, and refine your next project.</p><span class="feature-arrow">↗</span></button>
+          <button class="feature-card" data-prompt="Help me solve a problem by listing options, pros and cons, then recommend a practical next step."><span class="feature-symbol pink-symbol">⌁</span><small>THINK</small><h3 id="featureThinkTitle">Find a way forward</h3><p id="featureThinkCopy">Untangle a challenge with a fresh perspective.</p><span class="feature-arrow">↗</span></button>
+        </div>
+        <button class="back-to-chat" id="discoverChat"><span class="back-to-chat-label">Start a conversation</span><span>→</span></button>
+      </section>
+
+
+
+      <footer class="app-footer"><span>ORVANE AI <b>4.0</b></span><span><span class="footer-tagline">Made for curious minds</span> <i>✦</i></span></footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="transitions.js?v=7.3"></script>
+  <script src="theme.js?v=7.3"></script>
+  <script src="workspace.js?v=7.3"></script>
+<script src="interactions.js?v=7.3"></script></body>
+</html>

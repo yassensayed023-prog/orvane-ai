@@ -1,0 +1,10 @@
+{
+  "name": "orvane-ai",
+  "version": "7.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check app.js && node --check workspace.js && node --check transitions.js && node --check theme.js && node --check interactions.js"
+  }
+}

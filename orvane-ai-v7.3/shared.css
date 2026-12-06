@@ -1,0 +1,56 @@
+/* Orvane V7.3 — styles shared by all four pages (single source of truth).
+   Page transition overlay, arrival motion, scroll reveal, cursor glow, and no-JS fail-safes. */
+
+@keyframes loadSweep{0%{transform:translateX(-120%)}100%{transform:translateX(340%)}}
+@keyframes transition-spin{to{transform:rotate(360deg)}}
+@keyframes transition-star-drift{to{background-position:0 73px,35px 133px}}
+@keyframes page-arrive{from{opacity:0;transform:translateY(16px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+
+/* ---- Page-to-page transition overlay ---- */
+.orvane-transition{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#171b3b 0%,#090b19 48%,#03040a 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .42s ease,visibility .42s ease}
+.orvane-transition.is-active{opacity:1;visibility:visible;pointer-events:all}
+.transition-stars{position:absolute;inset:-30%;opacity:.35;background-image:radial-gradient(circle,#a8a3ff 1px,transparent 1.5px),radial-gradient(circle,#69e7ff 1px,transparent 1.5px);background-size:73px 73px,113px 113px;background-position:0 0,35px 20px;animation:transition-star-drift 8s linear infinite}
+.transition-mark{position:relative;z-index:1;display:flex;align-items:center;flex-direction:column;gap:12px;transform:translateY(12px) scale(.96);opacity:.7;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s ease}
+.orvane-transition.is-active .transition-mark{transform:translateY(0) scale(1);opacity:1}
+.transition-orb{position:relative;width:64px;height:64px;display:grid;place-items:center;margin-bottom:6px;filter:drop-shadow(0 0 20px #8075ff38)}
+.transition-orb i{position:absolute;inset:0;border:1px solid #8e80ffb0;border-radius:34%;animation:transition-spin 2.3s linear infinite}
+.transition-orb i:nth-child(2){inset:8px;border-color:#72e7ffb0;border-radius:50%;animation-direction:reverse;animation-duration:1.7s}
+.transition-orb i:nth-child(3){inset:17px;border-color:#d2a3ffb0;transform:rotate(45deg);animation-duration:3.4s}
+.transition-orb b{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 13px #a38cff,0 0 30px #67dcff}
+.transition-wordmark{font:800 15px/1.2 ui-monospace,monospace;letter-spacing:.27em;color:#f3f1ff;text-shadow:0 0 25px #a38cff35}
+.transition-wordmark span{color:#73e5ff}
+.transition-caption{font:9px/1.5 ui-monospace,monospace;letter-spacing:.25em;color:#8e94b7}
+.transition-line{width:140px;height:2px;margin-top:9px;background:#ffffff18;overflow:hidden;border-radius:9px}
+.transition-line i{display:block;width:38%;height:100%;background:linear-gradient(90deg,#6fe8ff,#a98aff);box-shadow:0 0 12px #8e7aff;animation:loadSweep .85s ease-in-out infinite}
+body.is-leaving{overflow:hidden}
+
+/* ---- Arrival motion ---- */
+body.page-ready .hero-copy,body.page-ready .hero .visual,body.page-ready .inner-page,body.page-ready .section-heading,body.page-ready .path-card,body.page-ready .app-shell{animation:page-arrive .72s cubic-bezier(.2,.75,.25,1) both}
+body.page-ready .hero .visual{animation-delay:.08s}
+body.page-ready .path-card:nth-child(2){animation-delay:.08s}
+body.page-ready .path-card:nth-child(3){animation-delay:.14s}
+body.page-ready .path-card:nth-child(4){animation-delay:.2s}
+
+/* ---- Scroll reveal (enabled by interactions.js only after it has initialised) ---- */
+.scroll-reveal-enabled .scroll-reveal-item{opacity:0;transform:translate3d(0,18px,0);transition:opacity .48s ease,transform .52s cubic-bezier(.2,.75,.25,1);transition-delay:var(--reveal-delay,0ms)}
+.scroll-reveal-enabled .scroll-reveal-item.scroll-reveal-visible{opacity:1;transform:translate3d(0,0,0)}
+
+/* ---- Compact cursor glow (fine pointers only) ---- */
+.orvane-pointer-glow{position:fixed;left:0;top:0;width:60px;height:60px;z-index:20;pointer-events:none;border-radius:50%;opacity:0;will-change:transform;contain:strict;background:radial-gradient(circle,rgba(96,224,255,.10) 0%,rgba(142,119,255,.055) 36%,transparent 72%);transition:opacity .18s ease}
+.orvane-pointer-glow.is-active{opacity:1}
+html[data-theme="light"] .orvane-pointer-glow{background:radial-gradient(circle,rgba(24,166,205,.10) 0%,rgba(124,102,220,.045) 38%,transparent 72%)}
+
+/* ---- Fail-safes: if the scripts never run, the intro overlays must not trap the page ---- */
+@keyframes orvaneFailsafeHide{to{opacity:0;visibility:hidden;pointer-events:none}}
+@keyframes orvaneFailsafeShow{to{opacity:1;transform:none}}
+.cinematic-intro,.splash{animation:orvaneFailsafeHide .01s 8s forwards}
+.app-shell{animation:orvaneFailsafeShow .01s 8s forwards}
+
+@media(max-width:680px){.orvane-pointer-glow{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+  .orvane-transition{transition-duration:.18s}
+  .transition-stars{animation:none}
+  .transition-orb i,.transition-line i{animation-duration:2.5s}
+  .scroll-reveal-enabled .scroll-reveal-item{transform:none;transition:opacity .18s ease!important;transition-delay:0ms!important}
+  .orvane-pointer-glow{display:none!important}
+}
